@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>50 Reasons Why I Love You</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(180deg, #ffb6c1, #ffe4e1);
+    color: #5a1a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 20px;
+    padding: 25px;
+    width: 92%;
+    max-width: 420px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    text-align: center;
+    animation: fadeIn 0.6s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    font-size: 22px;
+    color: #b30059;
+    margin-bottom: 15px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    font-size: 16px;
+    margin: 10px 0;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4d88;
+    color: white;
+    font-size: 16px;
+    width: 100%;
+    cursor: pointer;
+  }
+
+  button:active {
+    transform: scale(0.96);
+    background: #e6005c;
+  }
+
+  .fact {
+    font-style: italic;
+    color: #7a003c;
+  }
+
+  .loading {
+    font-weight: bold;
+    margin-top: 10px;
+    animation: pulse 1s infinite;
+  }
+
+  .progress {
+    height: 6px;
+    background: #ffd6e6;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #ff4d88;
+    transition: width 0.5s;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 2s ease-out forwards;
+    pointer-events: none;
+  }
+
+  @keyframes floatUp {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(-120px) scale(1.5); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes pulse {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container" id="content">
+  <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+</div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/30/audio_38a25d1df0.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="clickSound">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4b8a0f8c9a.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const bgMusic = document.getElementById("bgMusic");
+  const clickSound = document.getElementById("clickSound");
+  const progressBar = document.getElementById("progressBar");
+  const content = document.getElementById("content");
+
+  let musicStarted = false;
+  let index = 0;
+
+  const parts = [
+    {
+      reasons: [
+        "You are beautiful",
+        "You're funny",
+        "You understand me",
+        "You have an amazing lineage",
+        "You're from Germany — I've never met anyone like you"
+      ],
+      fact: "Love reduces stress and increases happiness."
+    },
+    {
+      reasons: [
+        "You inspire me to improve every day",
+        "You never leave my head",
+        "You're always there for me",
+        "I love talking to you",
+        "I feel comfortable with you"
+      ],
+      fact: "Love activates the brain's reward system."
+    },
+    {
+      reasons: [
+        "I never get tired of looking at your photos",
+        "All problems seem tiny with you",
+        "You don’t like my dad jokes, that’s cute",
+        "You came into my life at the perfect time",
+        "You are everything I asked for"
+      ],
+      fact: "Laughing together strengthens emotional bonds."
+    },
+    {
+      reasons: [
+        "You are the light that lets me shine",
+        "I love talking about you to others",
+        "Someday we’ll have a beautiful house",
+        "I love you, damn it",
+        "We’ll get married someday"
+      ],
+      fact: "True love grows with patience."
+    },
+    {
+      reasons: [
+        "Seeing your notification feels like gold",
+        "Your face drives me crazy",
+        "Your voice is beautiful",
+        "I love the way you are",
+        "Perfect."
+      ],
+      fact: "Love is built through care and consistency."
+    }
+  ];
+
+  function playClick() {
+    clickSound.currentTime = 0;
+    clickSound.play();
+    if (navigator.vibrate) navigator.vibrate(40);
+  }
+
+  function startMusic() {
+    if (!musicStarted) {
+      bgMusic.volume = 0.3;
+      bgMusic.play();
+      musicStarted = true;
+    }
+  }
+
+  function updateProgress() {
+    progressBar.style.width = ((index) / parts.length) * 100 + "%";
+  }
+
+  function createHeart(x, y) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+    heart.innerHTML = "❤️";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2000);
+  }
+
+  document.addEventListener("touchstart", e => {
+    const t = e.touches[0];
+    createHeart(t.clientX, t.clientY);
+  });
+
+  function showPart() {
+    updateProgress();
+    const part = parts[index];
+    content.innerHTML = `
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <h1>💖 Reasons ${index * 5 + 1} – ${(index * 5) + part.reasons.length}</h1>
+      <ul>${part.reasons.map(r => `<li>❤️ ${r}</li>`).join("")}</ul>
+      <button onclick="nextStep()">Pass to the next part</button>
+    `;
+    document.getElementById("progressBar").style.width = (index / parts.length) * 100 + "%";
+  }
+
+  function nextStep() {
+    playClick();
+    startMusic();
+
+    content.innerHTML = `
+      <h1>✨ Love Fact ✨</h1>
+      <p class="fact">${parts[index].fact}</p>
+      <p class="loading">More emotions are building…</p>
+      <p>⏳ 5 seconds</p>
+    `;
+
+    setTimeout(() => {
+      index++;
+      if (index < parts.length) {
+        showPart();
+      } else {
+        progressBar.style.width = "100%";
+        content.innerHTML = `
+          <h1>💍 Forever 💍</h1>
+          <p>You are my favorite story.</p>
+          <p>My safe place.</p>
+          <p>I love you ❤️</p>
+        `;
+      }
+    }, 5000);
+  }
+
+  showPart();
+</script>
+
+</body>
+</html>
